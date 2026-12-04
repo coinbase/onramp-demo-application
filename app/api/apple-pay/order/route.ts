@@ -290,7 +290,7 @@ export async function POST(request: NextRequest) {
         statusText: response.statusText,
         response: responseText,
         sentDomain: origin,
-        allowlistedDomains: 'Check CDP Portal > Payments > Domain allowlist'
+        allowlistedDomains: 'Check CDP Portal > Payments > Onramp & Offramp -> Domain allowlist'
       });
 
       // Parse the error response
@@ -303,7 +303,7 @@ export async function POST(request: NextRequest) {
 
         // If domain not allowlisted, provide helpful message
         if (errorMessage.includes('Domain is not allow listed')) {
-          errorMessage = `Domain "${origin}" is not allowlisted. Please add it to CDP Portal > Payments > Domain allowlist. Make sure the protocol (http/https) matches exactly.`;
+          errorMessage = `Domain "${origin}" is not allowlisted. Please add it to CDP Portal > Payments > Onramp & Offramp -> Domain allowlist. Make sure the protocol (http/https) matches exactly.`;
         }
       } catch (e) {
         // responseText is not JSON, use as-is
