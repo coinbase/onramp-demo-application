@@ -12,6 +12,7 @@ const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS?.split(',') || [
   'https://onramp-demo-application-git-main-coinbase-vercel.vercel.app',
   'https://onramp-demo-application.vercel.app',
   'https://www.onrampdemo.com',
+  'https://demo.onramp.coinbase.com',
   // Feature branch preview (for testing)
   'https://onramp-demo-application-git-feature-appl-889240-coinbase-vercel.vercel.app',
 ];

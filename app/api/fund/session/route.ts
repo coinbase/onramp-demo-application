@@ -10,6 +10,7 @@ const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS?.split(',') || [
   // Production domains
   'https://onramp-demo-application-git-main-coinbase-vercel.vercel.app',
   'https://www.onrampdemo.com',
+  'https://demo.onramp.coinbase.com',
   'https://onramp-demo-application-coinbase-vercel.vercel.app/'
 ];
 
@@ -100,6 +101,7 @@ export async function POST(request: NextRequest) {
       '127.0.0.1',
       'onramp-demo-application-git-main-coinbase-vercel.vercel.app',
       'www.onrampdemo.com',
+      'demo.onramp.coinbase.com',
     ];
     
     if (!trustedHostnames.includes(hostname)) {
