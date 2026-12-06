@@ -562,9 +562,17 @@ export default function FundPage() {
                         <input
                           type="number"
                           value={presetAmount}
-                          onChange={(e) =>
-                            setPresetAmount(Number(e.target.value))
-                          }
+                          onKeyDown={(e) => {
+                            if (["-", "+", "e", "E"].includes(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
+                          onChange={(e) => {
+                            const val = Number(e.target.value);
+                            if (!isNaN(val) && val >= 0) {
+                              setPresetAmount(val);
+                            }
+                          }}
                           min="1"
                           className="block w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         />

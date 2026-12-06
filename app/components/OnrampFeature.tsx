@@ -731,7 +731,11 @@ export default function OnrampFeature() {
                 <CdsTextField
                   label="Amount"
                   value={amount}
-                  onChange={setAmount}
+                  onChange={(val) => {
+                    if (val === "" || /^\d*\.?\d*$/.test(val)) {
+                      setAmount(val);
+                    }
+                  }}
                   placeholder="Enter amount"
                   start={getCurrencySymbol(selectedPaymentCurrency)}
                 />
