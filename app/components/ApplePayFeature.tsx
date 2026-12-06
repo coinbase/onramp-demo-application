@@ -191,16 +191,13 @@ export default function ApplePayFeature() {
       // Original URL from API
       const originalUrl = data.paymentLinkUrl;
 
-      // IMPORTANT: useApplePaySandbox=true is ONLY needed for localhost testing
-      // Per engineering guidance: "Localhost will never work with Apple Pay,
-      // to test iframe integration locally add the query param 'useApplePaySandbox=true'"
-      //
-      // For production HTTPS domains: Use original URL without the sandbox param
-      // For localhost: Add sandbox param to bypass domain validation (for testing only)
+      // Use Apple Pay sandbox modal whenever the backend created a sandbox order
+      // (partnerUserRef starts with "sandbox-") or when running on localhost.
       const isLocalhost = window.location.hostname === 'localhost' ||
                          window.location.hostname === '127.0.0.1';
+      const isSandboxOrder = data.partnerUserRef?.startsWith('sandbox-') ?? false;
 
-      const iframeUrl = isLocalhost
+      const iframeUrl = (isLocalhost || isSandboxOrder)
         ? `${originalUrl}${originalUrl.includes('?') ? '&' : '?'}useApplePaySandbox=true`
         : originalUrl;
 
