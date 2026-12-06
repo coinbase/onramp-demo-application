@@ -56,6 +56,12 @@ export function FundCardWithSessionToken({
       return;
     }
 
+    const parsedAmount = parseFloat(amount);
+    if (isNaN(parsedAmount) || parsedAmount <= 0) {
+      setError("Amount must be greater than 0");
+      return;
+    }
+
     try {
       setIsLoading(true);
       setError(null);
@@ -136,8 +142,21 @@ export function FundCardWithSessionToken({
           </div>
           <input
             type="number"
+            min="0"
+            step="any"
+            inputMode="decimal"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onKeyDown={(e) => {
+              if (["-", "+", "e", "E"].includes(e.key)) {
+                e.preventDefault();
+              }
+            }}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (val === "" || /^\d*\.?\d*$/.test(val)) {
+                setAmount(val);
+              }
+            }}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             placeholder="Enter amount"
           />
@@ -166,9 +185,9 @@ export function FundCardWithSessionToken({
 
         <button
           onClick={handlePurchase}
-          disabled={isLoading || isGenerating || !amount}
+          disabled={isLoading || isGenerating || !amount || parseFloat(amount) <= 0}
           className={`w-full py-3 px-4 rounded-lg font-medium transition-all ${
-            isLoading || isGenerating || !amount
+            isLoading || isGenerating || !amount || parseFloat(amount) <= 0
               ? "bg-gray-300 text-gray-500 cursor-not-allowed"
               : "bg-blue-600 hover:bg-blue-700 text-white"
           }`}

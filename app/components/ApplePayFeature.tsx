@@ -162,6 +162,11 @@ export default function ApplePayFeature() {
         throw new Error("Phone number must be in format +1XXXXXXXXXX (US only)");
       }
 
+      const parsedAmount = parseFloat(amount);
+      if (isNaN(parsedAmount) || parsedAmount <= 0) {
+        throw new Error("Amount must be greater than 0");
+      }
+
       // Call backend API to create the Apple Pay order
       const response = await fetch('/api/apple-pay/order', {
         method: 'POST',
@@ -469,8 +474,21 @@ export default function ApplePayFeature() {
                       </label>
                       <input
                         type="number"
+                        min="0"
+                        step="any"
+                        inputMode="decimal"
                         value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (["-", "+", "e", "E"].includes(e.key)) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          if (val === "" || /^\d*\.?\d*$/.test(val)) {
+                            setAmount(val);
+                          }
+                        }}
                         className="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       />
                     </div>

@@ -857,7 +857,11 @@ export default function OfframpFeature() {
                   <CdsTextField
                     label="Amount"
                     value={amount}
-                    onChange={setAmount}
+                    onChange={(val) => {
+                      if (val === "" || /^\d*\.?\d*$/.test(val)) {
+                        setAmount(val);
+                      }
+                    }}
                     start="$"
                   />
                 </VStack>
